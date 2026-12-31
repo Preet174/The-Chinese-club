@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { background: #0a0a0a; color: #f5f5f5; }
+.pattern { background-image: radial-gradient(circle at 1px 1px, rgba(212,175,55,.18) 1px, transparent 0); background-size: 26px 26px; }
+@keyframes flash { 0%,100% { background: #b91c1c; } 50% { background: #d4af37; color: #000; } }
+.new-order-flash { animation: flash 0.7s infinite; }
+input, select, textarea { color: #111; }
