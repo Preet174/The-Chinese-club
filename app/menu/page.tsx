@@ -3,7 +3,7 @@ import { Suspense, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useStore } from '@/lib/store';
-import { CATEGORIES, Dish, inr } from '@/lib/data';
+import { Dish, inr } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
 
 function MenuInner() {
@@ -39,7 +39,7 @@ function MenuInner() {
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={bestOnly} onChange={e => setBestOnly(e.target.checked)} /> Bestsellers only</label>
       </div>
       <div className="flex gap-2 overflow-x-auto mt-5 pb-1">
-        {['All', ...CATEGORIES].map(c => <button key={c} onClick={() => setCat(c)} className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold ${cat === c ? 'bg-crimson text-white' : 'bg-coal border border-white/15'}`}>{c}</button>)}
+        {['All', ...Array.from(new Set(dishes.map(d => d.category)))].map(c => <button key={c} onClick={() => setCat(c)} className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold ${cat === c ? 'bg-crimson text-white' : 'bg-coal border border-white/15'}`}>{c}</button>)}
       </div>
       <label className="text-sm text-neutral-300 mt-4 block">Max price: {inr(maxPrice)} <input type="range" min={100} max={1000} step={50} value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} className="align-middle" /></label>
       {list.length === 0 ? <p className="text-neutral-400 py-16 text-center">No dishes match. Try clearing filters.</p> : (
