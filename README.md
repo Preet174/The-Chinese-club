@@ -70,3 +70,4 @@ npm run dev                  # open http://localhost:3000
 - Without Supabase keys the site still works with sample data saved in the browser (good for demo). With Supabase keys, orders/menu are stored in your database.
 - Never put `RAZORPAY_KEY_SECRET` or `SUPABASE_SERVICE_ROLE_KEY` in frontend code or share them — only in Vercel Environment Variables.
 - For stronger security later, enable Supabase Auth (phone OTP) for customers/admin and tighten the RLS policies in `supabase/schema.sql`.
+# redeploy
